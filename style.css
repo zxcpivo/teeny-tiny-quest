@@ -1,0 +1,25 @@
+body {
+    background-image: url("media/background.jpg");
+    background-size: cover;
+}
+
+.mainfield {
+    font-family: "Cherry Bomb One", system-ui;
+    font-size: 30px;
+    font-style: normal;
+    background-color: #b1ab99;
+    display: block;
+    gap: 50px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    margin-top: 350px;
+    text-align: center;
+
+    
+}
+
+.cherry-bomb-one-regular {
+  font-family: "Cherry Bomb One", system-ui;
+  
+  font-style: normal;
+}
