@@ -145,8 +145,10 @@ noButton?.addEventListener("mouseenter", () => {
 });
 
 document.getElementById("secondYesButton")?.addEventListener("click", () => {
-  // second YES code goes here
-  console.log("Second yes clicked");
+    document.getElementById("sadMessage")?.classList.add("show");
+
+    document.getElementById("secondYesButton").disabled = true;
+    document.getElementById("secondNoButton").disabled = true;
 });
 
 document.getElementById("secondNoButton")?.addEventListener("click", () => {
