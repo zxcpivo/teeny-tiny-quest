@@ -4,22 +4,159 @@ body {
 }
 
 .mainfield {
-    font-family: "Cherry Bomb One", system-ui;
-    font-size: 30px;
-    font-style: normal;
-    background-color: #b1ab99;
-    display: block;
-    gap: 50px;
-    padding: 10px 20px;
-    border-radius: 100px;
-    margin-top: 350px;
-    text-align: center;
+  font-family: "Cherry Bomb One", system-ui;
+  font-size: 30px;
+  background-color: #b1ab99;
+  display: block;
+  padding: 10px 20px;
+  border-radius: 100px;
+  margin-top: 350px;
+  text-align: center;
+}
 
-    
+#mainText{
+    transition: opacity .5s;
+    text-align:center;
+}
+
+.introArrow{
+    background:none;
+    border:none;
+    cursor:pointer;
+
+    display:none;
+
+    padding:0;
+}
+
+.introArrow img{
+    width:42px;
 }
 
 .cherry-bomb-one-regular {
   font-family: "Cherry Bomb One", system-ui;
   
   font-style: normal;
+}
+
+.heart {
+  position: absolute;
+  width: 55px;
+  cursor: default;
+  opacity: 0.6;
+}
+
+.heart.active {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.heart.fall {
+  animation: heartFall 1.2s forwards;
+}
+
+@keyframes heartFall {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-40px);
+  }
+
+  100% {
+    transform: translateY(700px) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+#revealedWords {
+  position: absolute;
+  top: 520px;
+  width: 100%;
+  text-align: center;
+  font-family: "Cherry Bomb One", system-ui;
+  font-size: 30px;
+}
+
+.revealed-word {
+  display: inline-block;
+  margin: 0 5px;
+  transition: all 1s ease;
+}
+
+.final-sentence {
+  top: 300px;
+  font-size: 38px;
+}
+
+.final-sentence {
+  top: 300px;
+  font-size: 48px;
+  transform: scale(1.25);
+  transition: all 1.2s ease;
+}
+
+#answerButtons {
+  position: absolute;
+  top: 600px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+#answerButtons.show-buttons {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#answerButtons button {
+  font-family: "Cherry Bomb One", system-ui;
+  font-size: 28px;
+  padding: 12px 35px;
+  margin: 0 15px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesButton {
+    background-color: #3ae24898;
+}
+
+#noButton {
+    background-color: #dd121285;
+}
+
+#mainText {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  text-align: center;
+}
+
+#mainText.text-show {
+  opacity: 1;
+}
+
+#mainText.text-show {
+  opacity: 1;
+}
+
+#introButtons {
+  text-align: center;
+  margin-top: 10px;
+}
+
+#introButtons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none;
+  margin: 0 10px;
+}
+
+#introButtons img {
+  width: 40px;
 }

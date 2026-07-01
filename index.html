@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Will You?</title>
-    <script src="script.js"></script>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="media/favicon.png" />
 
@@ -18,8 +17,97 @@
   <body>
     <main>
       <div class="mainfield">
-        <p>Hi my angel</p>
+        <p id="mainText">Hi my angel</p>
       </div>
+
+      <div id="introButtons">
+        <button id="backIntro">
+          <img src="media/left-arrow.png" />
+        </button>
+
+        <button id="nextIntro">
+          <img src="media/right-arrow.png" />
+        </button>
+      </div>
+
+      <div id="revealedWords"></div>
+
+      <div id="answerButtons">
+        <button id="yesButton">Yes</button>
+        <button id="noButton">No</button>
+      </div>
+
+      <img
+        class="heart active"
+        src="media/heart.png"
+        data-word="Would"
+        style="top: 70px; left: 70px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="you"
+        style="top: 50px; left: 450px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="want"
+        style="top: 120px; left: 1240px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="to"
+        style="top: 520px; left: 90px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="go"
+        style="top: 670px; left: 540px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="to"
+        style="top: 610px; left: 1340px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="a"
+        style="top: 90px; left: 760px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="picnic"
+        style="top: 670px; left: 220px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="with"
+        style="top: 210px; left: 960px"
+      />
+
+      <img
+        class="heart"
+        src="media/heart.png"
+        data-word="me?"
+        style="top: 500px; left: 1450px"
+      />
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>
