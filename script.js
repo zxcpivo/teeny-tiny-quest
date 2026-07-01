@@ -166,7 +166,7 @@ document.getElementById("secondNoButton")?.addEventListener("click", () => {
 function preventHeartOverlap() {
   const HEART_SIZE = 55;
   const PADDING = 60;
-  const MIN_DISTANCE = 180; // increase this if you want them even farther apart
+  const MIN_DISTANCE = 180;
 
   const placed = [];
 
