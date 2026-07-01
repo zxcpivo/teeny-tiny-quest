@@ -106,9 +106,110 @@ function gatherSentence() {
 }
 
 document.getElementById("yesButton")?.addEventListener("click", () => {
-  console.log("She clicked yes");
+  window.location.href = "celebration.html";
 });
 
-document.getElementById("noButton")?.addEventListener("click", () => {
-  console.log("She clicked no");
+
+
+
+let noHoverCount = 0;
+
+const noButton = document.getElementById("noButton");
+
+noButton?.addEventListener("mouseenter", () => {
+  noHoverCount++;
+
+  if (noButton.parentElement !== document.body) {
+    document.body.appendChild(noButton);
+  }
+
+  const margin = 40;
+
+  noButton.style.position = "fixed";
+  noButton.style.zIndex = "9999";
+
+  const maxX = window.innerWidth - noButton.offsetWidth - margin;
+  const maxY = window.innerHeight - noButton.offsetHeight - margin;
+
+  const randomX = Math.floor(Math.random() * (maxX - margin)) + margin;
+  const randomY = Math.floor(Math.random() * (maxY - margin)) + margin;
+
+  noButton.style.left = randomX + "px";
+  noButton.style.top = randomY + "px";
+
+  if (noHoverCount === 3) {
+    document
+      .getElementById("secondQuestion")
+      ?.classList.add("show-second-question");
+  }
 });
+
+document.getElementById("secondYesButton")?.addEventListener("click", () => {
+  // second YES code goes here
+  console.log("Second yes clicked");
+});
+
+document.getElementById("secondNoButton")?.addEventListener("click", () => {
+  const secondQuestion = document.getElementById("secondQuestion");
+  const revealedWords = document.getElementById("revealedWords");
+  const answerButtons = document.getElementById("answerButtons");
+
+  secondQuestion?.classList.add("hide-second-question");
+
+  setTimeout(() => {
+    secondQuestion.style.display = "none";
+  }, 1000);
+
+  document.getElementById("proposalSection")?.classList.add("extra-big");
+});
+
+function preventHeartOverlap() {
+  const HEART_SIZE = 55;
+  const PADDING = 60;
+  const MIN_DISTANCE = 180; // increase this if you want them even farther apart
+
+  const placed = [];
+
+  hearts.forEach((heart) => {
+    let x, y;
+    let valid = false;
+    let attempts = 0;
+
+    while (!valid && attempts < 1000) {
+      x =
+        Math.random() *
+          (window.innerWidth - HEART_SIZE - PADDING * 2) +
+        PADDING;
+
+      y =
+        Math.random() *
+          (window.innerHeight - HEART_SIZE - PADDING * 2) +
+        PADDING;
+
+      valid = true;
+
+      for (const other of placed) {
+        const dx = x - other.x;
+        const dy = y - other.y;
+
+        if (Math.sqrt(dx * dx + dy * dy) < MIN_DISTANCE) {
+          valid = false;
+          break;
+        }
+      }
+
+      attempts++;
+    }
+
+    heart.style.left = `${x}px`;
+    heart.style.top = `${y}px`;
+
+    placed.push({ x, y });
+  });
+}
+
+window.addEventListener("load", preventHeartOverlap);
+window.addEventListener("resize", preventHeartOverlap);
+
+window.addEventListener("load", preventHeartOverlap);
+window.addEventListener("resize", preventHeartOverlap);

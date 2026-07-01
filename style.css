@@ -1,6 +1,23 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
 body {
     background-image: url("media/background.jpg");
     background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+main {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .mainfield {
@@ -71,12 +88,9 @@ body {
 }
 
 #revealedWords {
-  position: absolute;
-  top: 520px;
-  width: 100%;
-  text-align: center;
-  font-family: "Cherry Bomb One", system-ui;
-  font-size: 30px;
+    position: relative;
+    font-family: "Cherry Bomb One", system-ui;
+    font-size: 30px;
 }
 
 .revealed-word {
@@ -86,25 +100,15 @@ body {
 }
 
 .final-sentence {
-  top: 300px;
-  font-size: 38px;
-}
-
-.final-sentence {
-  top: 300px;
-  font-size: 48px;
-  transform: scale(1.25);
-  transition: all 1.2s ease;
+  transform: scale(1.15);
+  transition: transform 0.5s ease;
 }
 
 #answerButtons {
-  position: absolute;
-  top: 600px;
-  width: 100%;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1s ease;
+    margin-top: 50px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
 }
 
 #answerButtons.show-buttons {
@@ -127,7 +131,14 @@ body {
 }
 
 #noButton {
-    background-color: #dd121285;
+  font-family: "Cherry Bomb One", system-ui;
+  font-size: 28px;
+  padding: 12px 35px;
+  margin: 0 15px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  background-color: #dd121285;
 }
 
 #mainText {
@@ -159,4 +170,92 @@ body {
 
 #introButtons img {
   width: 40px;
+}
+
+#secondQuestion {
+  position: absolute;
+  top: 700px;
+  width: 100%;
+  text-align: center;
+  font-family: "Cherry Bomb One", system-ui;
+  font-size: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+#secondQuestion.show-second-question {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#secondQuestion button {
+  font-family: "Cherry Bomb One", system-ui;
+  font-size: 24px;
+  padding: 10px 30px;
+  margin: 0 12px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#secondYesButton {
+    background-color: #dd121285;
+}
+
+#secondNoButton {
+    background-color: #3ae24898;
+}
+
+#secondQuestion.hide-second-question {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+
+#proposalSection {
+  position: absolute;
+  top: 520px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  transform: scale(1);
+  transform-origin: center top;
+  transition: transform 1s ease;
+}
+
+#proposalSection.extra-big {
+  transform: scale(1.35);
+}
+
+.celebration-page {
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background-image: none;
+  background-color: #f3ead6;
+  font-family: "Cherry Bomb One", system-ui;
+}
+
+.celebration-title {
+  text-align: center;
+  font-size: 60px;
+  margin-top: 40px;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 10;
+}
+
+#gifField {
+  position: fixed;
+  inset: 0;
+}
+
+.random-cat-gif {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 22px;
 }
